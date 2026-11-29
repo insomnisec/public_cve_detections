@@ -1,0 +1,38 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validators
+        run: |
+          pip install pyyaml yara-python
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq suricata
+
+      - name: Registry, rule files, IDs, XML/JSON/YARA/Sigma
+        run: python3 tools/build.py check
+
+      - name: Suricata loads every rules file
+        run: |
+          set -e
+          shopt -s nullglob
+          for f in detections/*/rules/suricata*.rules; do
+            echo "::group::$f"
+            sudo suricata -T -c /etc/suricata/suricata.yaml -S "$f" -l /tmp
+            echo "::endgroup::"
+          done
