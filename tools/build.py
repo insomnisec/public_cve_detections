@@ -255,8 +255,10 @@ def index_markdown(pkgs: list[dict]) -> str:
         files = sorted(extract(DET / p["id"]).keys())
         flist = ", ".join(f"[`{f}`](detections/{p['id']}/rules/{f})" for f in files) or "—"
         draft = " *(draft)*" if p["status"] == "draft" else ""
+        posts = [f"[post]({p['blog']})"] + [f"[update]({q['blog']})" for q in pkgs
+                                            if q.get("covered_by") == p["id"]]
         lines.append(f"| [{p['id']}](detections/{p['id']}/){draft} | {p['title']} | {flist} | "
-                     f"[post]({p['blog']}) |")
+                     f"{' · '.join(posts)} |")
     if backlog:
         lines += ["", "<details><summary>Backlog: covered on the blog, no package yet</summary>", "",
                   "| Package id | What | Blog |", "|---|---|---|"]
@@ -313,7 +315,7 @@ def cmd_check(args) -> int:
         if pid in seen:
             rep.err("registry", f"duplicate id {pid}")
         seen.add(pid)
-        if p.get("status") not in ("published", "draft", "backlog", "wontfix"):
+        if p.get("status") not in ("published", "draft", "backlog", "wontfix", "covered"):
             rep.err("registry", f"{pid}: bad status {p.get('status')!r}")
         for eng, rng in (p.get("rule_ids") or {}).items():
             if eng not in LIMITS or len(rng) != 2 or rng[0] > rng[1]:
@@ -332,7 +334,11 @@ def cmd_check(args) -> int:
         exists = p["id"] in on_disk
         if p["status"] in ("published", "draft") and not exists:
             rep.err("registry", f"{p['id']} is {p['status']} but detections/{p['id']}/ is missing")
-        if p["status"] in ("backlog", "wontfix") and exists:
+        if p["status"] == "covered":
+            target = next((q for q in pkgs if q["id"] == p.get("covered_by")), None)
+            if not target or target["status"] not in ("published", "draft"):
+                rep.err("registry", f"{p['id']} is covered but covered_by={p.get('covered_by')!r} is not a live package")
+        if p["status"] in ("backlog", "wontfix", "covered") and exists:
             rep.err("registry", f"detections/{p['id']}/ exists but registry status is {p['status']}")
     for name in on_disk - seen:
         rep.err("registry", f"detections/{name}/ has no registry entry")

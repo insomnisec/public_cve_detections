@@ -34,11 +34,21 @@ Rule IDs (Wazuh rule IDs, Suricata SIDs, ModSecurity IDs) are reserved per packa
 
 <!-- index:start -->
 
-**3 packages** · 60 blog posts awaiting a package (see [registry.yml](registry.yml))
+**13 packages** · 49 blog posts awaiting a package (see [registry.yml](registry.yml))
 
 | Package | What | Rule files | Blog |
 |---|---|---|---|
+| [CVE-2026-123903](detections/CVE-2026-123903/) | VMware VMSA-2026-0011: second vCenter login bypass + ESX flaws | [`misp-event.json`](detections/CVE-2026-123903/rules/misp-event.json), [`suricata.rules`](detections/CVE-2026-123903/rules/suricata.rules), [`wazuh.xml`](detections/CVE-2026-123903/rules/wazuh.xml) | [post](https://insomnisec.com/posts/2026-11-28-vmware-vmsa-2026-0011-vcenter-cve-2026-123903-esx_insomnisec_v2/) |
+| [CVE-2026-123890](detections/CVE-2026-123890/) | VMware vCenter zero-day exploited by ARMORY CASTLE | [`auditd.rules`](detections/CVE-2026-123890/rules/auditd.rules), [`cve-2026-123890.yar`](detections/CVE-2026-123890/rules/cve-2026-123890.yar), [`misp-event.json`](detections/CVE-2026-123890/rules/misp-event.json), [`suricata.rules`](detections/CVE-2026-123890/rules/suricata.rules), [`wazuh.xml`](detections/CVE-2026-123890/rules/wazuh.xml) | [post](https://insomnisec.com/posts/2026-11-24-vmware-vcenter-zero-day-cve-2026-123890-armory-castle_insomnisec_v1/) |
+| [CVE-2026-123007](detections/CVE-2026-123007/) | NGINX2Root: five critical NGINX flaws | [`auditd.rules`](detections/CVE-2026-123007/rules/auditd.rules), [`misp-event.json`](detections/CVE-2026-123007/rules/misp-event.json), [`suricata.rules`](detections/CVE-2026-123007/rules/suricata.rules), [`wazuh.xml`](detections/CVE-2026-123007/rules/wazuh.xml) | [post](https://insomnisec.com/posts/2026-11-19-nginx2root-cve-2026-123007_insomnisec_v7/) |
+| [CVE-2026-119618](detections/CVE-2026-119618/) | Apache HTTP Server mod_http2 RCE | [`auditd.rules`](detections/CVE-2026-119618/rules/auditd.rules), [`misp-event.json`](detections/CVE-2026-119618/rules/misp-event.json), [`suricata.rules`](detections/CVE-2026-119618/rules/suricata.rules), [`wazuh.xml`](detections/CVE-2026-119618/rules/wazuh.xml) | [post](https://insomnisec.com/posts/2026-11-13-apache-http-server-mod-http2-cve-2026-119618_insomnisec_v2/) |
+| [CVE-2026-109618](detections/CVE-2026-109618/) | PHP2Shell: unauthenticated PHP RCE | [`auditd.rules`](detections/CVE-2026-109618/rules/auditd.rules), [`misp-event.json`](detections/CVE-2026-109618/rules/misp-event.json), [`modsecurity.conf`](detections/CVE-2026-109618/rules/modsecurity.conf), [`suricata.rules`](detections/CVE-2026-109618/rules/suricata.rules), [`wazuh.xml`](detections/CVE-2026-109618/rules/wazuh.xml) | [post](https://insomnisec.com/posts/2026-10-22-php2shell-cve-2026-109618-109619_insomnisec_v3/) · [update](https://insomnisec.com/posts/2026-10-28-php2shell-update-kev-exploitation-cve-2026-115560_insomnisec_v2/) |
+| [CVE-2026-88771](detections/CVE-2026-88771/) | Citrix NetScaler zero-days | [`misp-event.json`](detections/CVE-2026-88771/rules/misp-event.json), [`suricata.rules`](detections/CVE-2026-88771/rules/suricata.rules), [`wazuh.xml`](detections/CVE-2026-88771/rules/wazuh.xml) | [post](https://insomnisec.com/posts/2026-10-05-citrix-netscaler-pitscaler-cve-2026-88771-88772_insomnisec_v3/) |
 | [CVE-2026-85706](detections/CVE-2026-85706/) | GitLab path traversal (CVSS 10) | [`cve-2026-85706.yar`](detections/CVE-2026-85706/rules/cve-2026-85706.yar), [`misp-event.json`](detections/CVE-2026-85706/rules/misp-event.json), [`wazuh.xml`](detections/CVE-2026-85706/rules/wazuh.xml) | [post](https://insomnisec.com/posts/2026-09-15-cve-2026-85706-gitlab-path-traversal_v2/) |
+| [CVE-2026-20230](detections/CVE-2026-20230/) | Cisco Unified CM WebDialer SSRF to root webshell | [`cve-2026-20230.yar`](detections/CVE-2026-20230/rules/cve-2026-20230.yar), [`misp-event.json`](detections/CVE-2026-20230/rules/misp-event.json), [`modsecurity.conf`](detections/CVE-2026-20230/rules/modsecurity.conf), [`suricata.rules`](detections/CVE-2026-20230/rules/suricata.rules), [`wazuh.xml`](detections/CVE-2026-20230/rules/wazuh.xml) | [post](https://insomnisec.com/posts/2026-07-01-cve-2026-20230-cisco-unified-cm-webdialer_v2/) |
+| [CVE-2026-39808](detections/CVE-2026-39808/) | FortiSandbox three critical flaws under attack | [`misp-event.json`](detections/CVE-2026-39808/rules/misp-event.json), [`suricata.rules`](detections/CVE-2026-39808/rules/suricata.rules), [`wazuh.xml`](detections/CVE-2026-39808/rules/wazuh.xml) | [post](https://insomnisec.com/posts/2026-06-19-fortisandbox-cve-2026-39808-39813-25089/) |
+| [CVE-2026-48907](detections/CVE-2026-48907/) | Joomla JCE unauthenticated RCE | [`auditd.rules`](detections/CVE-2026-48907/rules/auditd.rules), [`cve-2026-48907.yar`](detections/CVE-2026-48907/rules/cve-2026-48907.yar), [`misp-event.json`](detections/CVE-2026-48907/rules/misp-event.json), [`modsecurity.conf`](detections/CVE-2026-48907/rules/modsecurity.conf), [`suricata.rules`](detections/CVE-2026-48907/rules/suricata.rules), [`wazuh.xml`](detections/CVE-2026-48907/rules/wazuh.xml) | [post](https://insomnisec.com/posts/2026-06-19-cve-2026-48907-joomla-jce-rce_v2/) |
+| [CVE-2026-41089](detections/CVE-2026-41089/) | Netlogon zero-click RCE | [`misp-event.json`](detections/CVE-2026-41089/rules/misp-event.json), [`sigma.yml`](detections/CVE-2026-41089/rules/sigma.yml), [`suricata.rules`](detections/CVE-2026-41089/rules/suricata.rules), [`wazuh.xml`](detections/CVE-2026-41089/rules/wazuh.xml) | [post](https://insomnisec.com/posts/2026-06-08-cve-2026-41089-netlogon-rce_v2/) |
 | [CVE-2026-23918](detections/CVE-2026-23918/) | Apache HTTP/2 double-free (mod_http2) | [`apache-hardening.conf`](detections/CVE-2026-23918/rules/apache-hardening.conf), [`auditd.rules`](detections/CVE-2026-23918/rules/auditd.rules), [`cve-2026-23918.yar`](detections/CVE-2026-23918/rules/cve-2026-23918.yar), [`misp-event.json`](detections/CVE-2026-23918/rules/misp-event.json), [`modsecurity.conf`](detections/CVE-2026-23918/rules/modsecurity.conf), [`suricata.rules`](detections/CVE-2026-23918/rules/suricata.rules), [`wazuh.xml`](detections/CVE-2026-23918/rules/wazuh.xml) | [post](https://insomnisec.com/posts/2026-05-05-cve-2026-23918-apache-http2-rce_v2/) |
 | [CVE-2026-31431](detections/CVE-2026-31431/) | Copy Fail Linux LPE | [`auditd.rules`](detections/CVE-2026-31431/rules/auditd.rules), [`cve-2026-31431.yar`](detections/CVE-2026-31431/rules/cve-2026-31431.yar), [`misp-event.json`](detections/CVE-2026-31431/rules/misp-event.json), [`wazuh.xml`](detections/CVE-2026-31431/rules/wazuh.xml) | [post](https://insomnisec.com/posts/2026-05-03-cve-2026-31431-copy-fail/) |
 
@@ -46,23 +56,16 @@ Rule IDs (Wazuh rule IDs, Suricata SIDs, ModSecurity IDs) are reserved per packa
 
 | Package id | What | Blog |
 |---|---|---|
-| CVE-2026-123903 | VMware VMSA-2026-0011: second vCenter login bypass + ESX flaws | [post](https://insomnisec.com/posts/2026-11-28-vmware-vmsa-2026-0011-vcenter-cve-2026-123903-esx_insomnisec_v2/) |
-| CVE-2026-123890 | VMware vCenter zero-day exploited by ARMORY CASTLE | [post](https://insomnisec.com/posts/2026-11-24-vmware-vcenter-zero-day-cve-2026-123890-armory-castle_insomnisec_v1/) |
 | fastunlock | FastUnlock: Windows 11 Narrator lock-screen bypass (unpatched) | [post](https://insomnisec.com/posts/2026-11-24-fastunlock-windows-narrator-lock-screen-bypass_insomnisec_v1/) |
 | CVE-2026-126714 | PHP November release: phpAfterShell + six critical flaws | [post](https://insomnisec.com/posts/2026-11-20-php-november-security-release-phpaftershell-cve-2026-126714_insomnisec_v1/) |
-| CVE-2026-123007 | NGINX2Root: five critical NGINX flaws | [post](https://insomnisec.com/posts/2026-11-19-nginx2root-cve-2026-123007_insomnisec_v7/) |
 | CVE-2026-114938 | Java4Shell: OpenJDK Base64 flaw | [post](https://insomnisec.com/posts/2026-11-18-java4shell-openjdk-base64-cve-2026-114938_insomnisec_v1/) |
 | optimjack | OPTIMJACK: Optimizely supply-chain attack | [post](https://insomnisec.com/posts/2026-11-17-optimizely-optimjack-supply-chain-attack_insomnisec_v2/) |
-| CVE-2026-119618 | Apache HTTP Server mod_http2 RCE | [post](https://insomnisec.com/posts/2026-11-13-apache-http-server-mod-http2-cve-2026-119618_insomnisec_v2/) |
 | GHSA-xqc2-xf4c-x3h3 | React Server Components flaw with public exploit | [post](https://insomnisec.com/posts/2026-11-11-react-server-components-ghsa-xqc2-xf4c-x3h3_insomnisec_v3/) |
 | CVE-2026-98432 | Linux kernel TCP remote root | [post](https://insomnisec.com/posts/2026-10-30-linux-kernel-tcp-cve-2026-98432_insomnisec_v2/) |
-| CVE-2026-115560 | PHP2Shell update: KEV listing + third PHP flaw | [post](https://insomnisec.com/posts/2026-10-28-php2shell-update-kev-exploitation-cve-2026-115560_insomnisec_v2/) |
-| CVE-2026-109618 | PHP2Shell: unauthenticated PHP RCE | [post](https://insomnisec.com/posts/2026-10-22-php2shell-cve-2026-109618-109619_insomnisec_v3/) |
 | CVE-2026-76268 | Splunk Enterprise search head cluster RCE | [post](https://insomnisec.com/posts/2026-10-12-splunk-enterprise-cve-2026-76268-patroni-rce_insomnisec_v3/) |
 | CVE-2026-102255 | SonicWall SMA1000 third max-severity flaw of 2026 | [post](https://insomnisec.com/posts/2026-10-11-sonicwall-sma1000-cve-2026-102255_insomnisec_v1/) |
 | cisco-nx-os-2026-10 | Five critical Cisco NX-OS flaws | [post](https://insomnisec.com/posts/2026-10-10-cisco-nexus-nx-os-critical-rce_insomnisec_v3/) |
 | CVE-2026-86950 | Apple CoreGraphics zero-day (Glyph Grift) | [post](https://insomnisec.com/posts/2026-10-05-cve-2026-86950-coregraphics-glyph-grift_insomnisec_v2/) |
-| CVE-2026-88771 | Citrix NetScaler zero-days | [post](https://insomnisec.com/posts/2026-10-05-citrix-netscaler-pitscaler-cve-2026-88771-88772_insomnisec_v3/) |
 | CVE-2026-14157 | ASUS router flaws (poisoned VPN file, debug switch) | [post](https://insomnisec.com/posts/2026-10-05-asus-router-cve-2026-14157-13313_insomnisec_v2/) |
 | CVE-2026-86296 | D-Link DIR-822A unpatched CVSS 10 | [post](https://insomnisec.com/posts/2026-10-03-cve-2026-86296-dlink-dir-822a_insomnisec_v2/) |
 | CVE-2026-76504 | Cisco Catalyst SD-WAN Manager zero-day | [post](https://insomnisec.com/posts/2026-10-02-cisco-sd-wan-manager-cve-2026-76504_insomnisec_v1/) |
@@ -85,20 +88,16 @@ Rule IDs (Wazuh rule IDs, Suricata SIDs, ModSecurity IDs) are reserved per packa
 | CVE-2026-53359 | Januscape: KVM guest-to-host escape | [post](https://insomnisec.com/posts/2026-07-07-cve-2026-53359-januscape_v2/) |
 | CVE-2026-43503 | DirtyClone Linux LPE | [post](https://insomnisec.com/posts/2026-07-01-cve-2026-43503-dirtyclone_v2/) |
 | CVE-2026-20245 | Cisco SD-WAN root escalation zero-day | [post](https://insomnisec.com/posts/2026-07-01-cve-2026-20245-cisco-sdwan-root-escalation_v2/) |
-| CVE-2026-20230 | Cisco Unified CM WebDialer SSRF to root webshell | [post](https://insomnisec.com/posts/2026-07-01-cve-2026-20230-cisco-unified-cm-webdialer_v2/) |
 | CVE-2026-55200 | libssh2 RCE | [post](https://insomnisec.com/posts/2026-06-30-cve-2026-55200-libssh2-rce_v3/) |
 | CVE-2026-8461 | FFmpeg PixelSmash | [post](https://insomnisec.com/posts/2026-06-25-ffmpeg-pixelsmash-cve-2026-8461_v2/) |
 | fortibleed | FortiBleed FortiGate credential-harvesting campaign | [post](https://insomnisec.com/posts/2026-06-24-fortibleed-fortinet-credential-campaign_v2/) |
 | CVE-2026-42530 | NGINX HTTP/3 + HTTP/2 flaws | [post](https://insomnisec.com/posts/2026-06-24-cve-2026-42530-cve-2026-42055-nginx-http3-http2_v2/) |
 | arystinger | AryStinger botnet | [post](https://insomnisec.com/posts/2026-06-24-arystinger-botnet_v1/) |
 | usbliter8 | usbliter8: Apple A12/A13 BootROM flaw | [post](https://insomnisec.com/posts/2026-06-20-usbliter8-apple-bootrom-exploit_v2/) |
-| CVE-2026-39808 | FortiSandbox three critical flaws under attack | [post](https://insomnisec.com/posts/2026-06-19-fortisandbox-cve-2026-39808-39813-25089/) |
-| CVE-2026-48907 | Joomla JCE unauthenticated RCE | [post](https://insomnisec.com/posts/2026-06-19-cve-2026-48907-joomla-jce-rce_v2/) |
 | CVE-2026-50656 | RoguePlanet: Defender zero-day | [post](https://insomnisec.com/posts/2026-06-18-rogueplanet-cve-2026-50656-defender-zero-day_v3/) |
 | CVE-2026-5027 | Langflow path traversal to RCE | [post](https://insomnisec.com/posts/2026-06-18-cve-2026-5027-langflow-path-traversal_v2/) |
 | CVE-2026-49975 | HTTP/2 Bomb | [post](https://insomnisec.com/posts/2026-06-09-http2-bomb-cve-2026-49975_v2/) |
 | CVE-2026-33829 | Snipping Tool NTLM credential leak | [post](https://insomnisec.com/posts/2026-06-09-cve-2026-33829-snipping-tool-ntlm_v2/) |
-| CVE-2026-41089 | Netlogon zero-click RCE | [post](https://insomnisec.com/posts/2026-06-08-cve-2026-41089-netlogon-rce_v2/) |
 | CVE-2026-0257 | GlobalProtect authentication bypass | [post](https://insomnisec.com/posts/2026-05-30-cve-2026-0257-globalprotect-auth-bypass_v2/) |
 | CVE-2026-31635 | DirtyDecrypt + ssh-keysign-pwn Linux LPEs | [post](https://insomnisec.com/posts/2026-05-22-dirtydecrypt-cve-2026-31635_v2/) |
 | CVE-2026-42945 | NGINX Rift | [post](https://insomnisec.com/posts/2026-05-19-nginx-rift-cve-2026-42945_v3/) |

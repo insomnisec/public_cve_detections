@@ -3,6 +3,7 @@
 #   status: published  -> detections/<id>/ exists and is built & validated by CI
 #           backlog    -> covered on the blog, no detection package yet
 #           wontfix    -> nothing meaningfully detectable (say why in `note`)
+#           covered    -> handled inside another package (set `covered_by: <id>`)
 #
 # rule_ids: inclusive ID blocks reserved for this package, per engine.
 #   Do not hand-pick IDs; run `python3 tools/build.py new <id>` and the next
@@ -85,7 +86,17 @@ packages:
   cves:
   - CVE-2026-41089
   blog: https://insomnisec.com/posts/2026-06-08-cve-2026-41089-netlogon-rce_v2/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114180
+    - 114199
+    suricata:
+    - 1960200
+    - 1960219
+    modsecurity:
+    - 10180
+    - 10199
 - id: CVE-2026-33829
   title: Snipping Tool NTLM credential leak
   cves:
@@ -115,7 +126,17 @@ packages:
   cves:
   - CVE-2026-48907
   blog: https://insomnisec.com/posts/2026-06-19-cve-2026-48907-joomla-jce-rce_v2/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114120
+    - 114139
+    suricata:
+    - 1960140
+    - 1960159
+    modsecurity:
+    - 10120
+    - 10139
 - id: CVE-2026-39808
   title: FortiSandbox three critical flaws under attack
   cves:
@@ -123,7 +144,17 @@ packages:
   - CVE-2026-39813
   - CVE-2026-25089
   blog: https://insomnisec.com/posts/2026-06-19-fortisandbox-cve-2026-39808-39813-25089/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114100
+    - 114119
+    suricata:
+    - 1960120
+    - 1960139
+    modsecurity:
+    - 10100
+    - 10119
 - id: usbliter8
   title: 'usbliter8: Apple A12/A13 BootROM flaw'
   cves: []
@@ -163,7 +194,17 @@ packages:
   cves:
   - CVE-2026-20230
   blog: https://insomnisec.com/posts/2026-07-01-cve-2026-20230-cisco-unified-cm-webdialer_v2/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114140
+    - 114159
+    suricata:
+    - 1960160
+    - 1960179
+    modsecurity:
+    - 10140
+    - 10159
 - id: CVE-2026-20245
   title: Cisco SD-WAN root escalation zero-day
   cves:
@@ -316,7 +357,17 @@ packages:
   - CVE-2026-88771
   - CVE-2026-88772
   blog: https://insomnisec.com/posts/2026-10-05-citrix-netscaler-pitscaler-cve-2026-88771-88772_insomnisec_v3/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114080
+    - 114099
+    suricata:
+    - 1960100
+    - 1960119
+    modsecurity:
+    - 10080
+    - 10099
 - id: CVE-2026-86950
   title: Apple CoreGraphics zero-day (Glyph Grift)
   cves:
@@ -346,14 +397,25 @@ packages:
   - CVE-2026-109618
   - CVE-2026-109619
   blog: https://insomnisec.com/posts/2026-10-22-php2shell-cve-2026-109618-109619_insomnisec_v3/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114040
+    - 114059
+    suricata:
+    - 1960060
+    - 1960079
+    modsecurity:
+    - 10040
+    - 10059
 - id: CVE-2026-115560
   title: 'PHP2Shell update: KEV listing + third PHP flaw'
   cves:
   - CVE-2026-115560
   - CVE-2026-111497
   blog: https://insomnisec.com/posts/2026-10-28-php2shell-update-kev-exploitation-cve-2026-115560_insomnisec_v2/
-  status: backlog
+  status: covered
+  covered_by: CVE-2026-109618
 - id: CVE-2026-98432
   title: Linux kernel TCP remote root
   cves:
@@ -370,7 +432,17 @@ packages:
   cves:
   - CVE-2026-119618
   blog: https://insomnisec.com/posts/2026-11-13-apache-http-server-mod-http2-cve-2026-119618_insomnisec_v2/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114160
+    - 114179
+    suricata:
+    - 1960180
+    - 1960199
+    modsecurity:
+    - 10160
+    - 10179
 - id: optimjack
   title: 'OPTIMJACK: Optimizely supply-chain attack'
   cves: []
@@ -387,7 +459,17 @@ packages:
   cves:
   - CVE-2026-123007
   blog: https://insomnisec.com/posts/2026-11-19-nginx2root-cve-2026-123007_insomnisec_v7/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114060
+    - 114079
+    suricata:
+    - 1960080
+    - 1960099
+    modsecurity:
+    - 10060
+    - 10079
 - id: CVE-2026-126714
   title: 'PHP November release: phpAfterShell + six critical flaws'
   cves:
@@ -404,10 +486,30 @@ packages:
   cves:
   - CVE-2026-123890
   blog: https://insomnisec.com/posts/2026-11-24-vmware-vcenter-zero-day-cve-2026-123890-armory-castle_insomnisec_v1/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114000
+    - 114019
+    suricata:
+    - 1960020
+    - 1960039
+    modsecurity:
+    - 10000
+    - 10019
 - id: CVE-2026-123903
   title: 'VMware VMSA-2026-0011: second vCenter login bypass + ESX flaws'
   cves:
   - CVE-2026-123903
   blog: https://insomnisec.com/posts/2026-11-28-vmware-vmsa-2026-0011-vcenter-cve-2026-123903-esx_insomnisec_v2/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114020
+    - 114039
+    suricata:
+    - 1960040
+    - 1960059
+    modsecurity:
+    - 10020
+    - 10039
