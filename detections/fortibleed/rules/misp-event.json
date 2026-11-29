@@ -1,0 +1,26 @@
+{
+    "Event": {
+        "info": "FortiBleed: FortiGate credential-harvesting campaign (diagnose sniffer packet abuse; IAB linked to Inc / Lynx)",
+        "threat_level_id": "1",
+        "analysis": "1",
+        "distribution": "3",
+        "date": "2026-11-29",
+        "Tag": [{"name": "tlp:clear"}],
+        "Attribute": [
+            {"uuid": "7f64cf10-d601-4707-9d63-a07d9786453d", "type": "link", "category": "External analysis", "to_ids": false, "value": "https://www.ic3.gov/CSA/2026/261006.pdf"},
+            {"uuid": "726e1e97-c2f4-4172-afb2-8f57b79c264c", "type": "link", "category": "External analysis", "to_ids": false, "value": "https://socradar.io/wp-content/uploads/2026/06/Dismantling-FortiBleed.pdf"},
+            {"uuid": "4b6f3b89-7c60-4765-bfcd-15938a0dff26", "type": "link", "category": "External analysis", "to_ids": false, "value": "https://insomnisec.com/posts/2026-06-24-fortibleed-fortinet-credential-campaign_v2/"},
+            {"uuid": "86e201f0-750c-4827-aed3-97cb1e51e2c6", "type": "ip-dst", "category": "Network activity", "to_ids": true, "value": "45.154.12.132", "comment": "C2"},
+            {"uuid": "e0b71a14-4439-4212-a62b-c0f6926488c5", "type": "ip-dst", "category": "Network activity", "to_ids": true, "value": "154.202.59.169", "comment": "Proxy node"},
+            {"uuid": "2cf64c72-6f37-4aa6-8f1b-39c6aba75168", "type": "ip-dst", "category": "Network activity", "to_ids": true, "value": "103.27.186.156", "comment": "Proxy node"},
+            {"uuid": "a3d62bd9-d4e4-402a-89ed-12a8045de33a", "type": "ip-dst", "category": "Network activity", "to_ids": true, "value": "45.155.250.158", "comment": "Beacon relay"},
+            {"uuid": "a1191779-7666-45e0-8f34-9ae3726c5c81", "type": "ip-dst", "category": "Network activity", "to_ids": true, "value": "193.8.187.2"},
+            {"uuid": "af244b2e-bb45-4a82-acf8-42a96b781a76", "type": "ip-dst", "category": "Network activity", "to_ids": true, "value": "193.8.187.42"},
+            {"uuid": "dc28c409-c86a-4ab7-8088-ce569ed27cd8", "type": "ip-dst", "category": "Network activity", "to_ids": true, "value": "193.8.187.26", "comment": "Sniffer node"},
+            {"uuid": "fe849099-37d5-418d-bfc1-8233262ec879", "type": "ip-dst", "category": "Network activity", "to_ids": true, "value": "194.113.39.71", "comment": "Sniffer node"},
+            {"uuid": "e980a71f-658f-4562-b9c8-524253328966", "type": "ip-dst", "category": "Network activity", "to_ids": true, "value": "77.91.122.13", "comment": "Sniffer node"},
+            {"uuid": "8104d3c7-a519-4a21-8b2a-9ffb58328e82", "type": "filename|sha256", "category": "Payload delivery", "to_ids": true, "value": "fg_sniffer_linux_amd64|4d0b62d3162d4be391e3ba1e191dad28e5e5d5b161cfdef60eeb4361a92d8413"},
+            {"uuid": "6428228f-4206-4e4a-9ad4-5d7938c62b76", "type": "text", "category": "Other", "to_ids": false, "value": "TTP: admin SSH login with valid/cracked credentials, then 'diagnose sniffer packet' streamed over SSH; offline cracking via Hashtopolis; config export to external IPs."}
+        ]
+    }
+}

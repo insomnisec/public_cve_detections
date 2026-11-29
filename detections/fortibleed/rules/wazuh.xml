@@ -1,0 +1,58 @@
+<group name="fortibleed,fortigate,">
+
+<rule id="114521" level="14">
+    <regex type="pcre2">\b(45\.154\.12\.132|154\.202\.59\.169|103\.27\.186\.156|45\.155\.250\.158|193\.8\.187\.(2|26|42)|194\.113\.39\.71|77\.91\.122\.13)\b</regex>
+    <description>FortiBleed: published C2/proxy/sniffer infrastructure seen in FortiGate log</description>
+    <group>attack,high_confidence,</group>
+</rule>
+
+<rule id="114522" level="10">
+    <regex type="pcre2">\b(193\.8\.186\.33|45\.227\.254\.210|77\.91\.118\.10|80\.75\.212\.113|87\.251\.64\.(13|16|17|44)|66\.175\.220\.111)\b</regex>
+    <description>FortiBleed: additional SOCRadar-listed infrastructure seen in FortiGate log</description>
+    <group>attack,</group>
+</rule>
+
+<rule id="114523" level="12">
+    <regex type="pcre2">(?i)diagnose\s+sniffer\s+packet</regex>
+    <description>FortiBleed: diagnose sniffer packet executed on FortiGate - confirm an admin started it</description>
+    <group>attack,</group>
+</rule>
+
+<rule id="114524" level="8">
+    <regex type="pcre2">action="login".*status="success".*ui="ssh\(|ui="ssh\(.*action="login".*status="success"</regex>
+    <description>FortiGate: admin SSH login succeeded</description>
+</rule>
+
+<rule id="114525" level="6">
+    <regex type="pcre2">action="login".*status="failed".*ui="(ssh|https?)\(|logdesc="Admin login failed"</regex>
+    <description>FortiGate: admin login failed</description>
+</rule>
+
+<rule id="114526" level="12" frequency="15" timeframe="300">
+    <if_matched_sid>114525</if_matched_sid>
+    <same_source_ip />
+    <description>FortiBleed: FortiGate admin brute force (15 failures in 5 min from one IP)</description>
+    <group>attack,authentication_failures,</group>
+</rule>
+
+<rule id="114527" level="14" timeframe="900">
+    <if_matched_sid>114526</if_matched_sid>
+    <regex type="pcre2">action="login".*status="success"</regex>
+    <same_source_ip />
+    <description>FortiBleed CRITICAL: FortiGate admin login success after brute force from same IP</description>
+    <group>attack,high_confidence,</group>
+</rule>
+
+<rule id="114528" level="12">
+    <regex type="pcre2">(?i)(logdesc="?(System config backup|Configuration backup)|execute backup (config|full-config) (ftp|tftp|sftp|scp))</regex>
+    <description>FortiBleed: FortiGate configuration backup/export - verify destination</description>
+    <group>attack,</group>
+</rule>
+
+<rule id="114529" level="10">
+    <regex type="pcre2">logdesc="?(Admin(istrator)? (account )?added|Object attribute configured).*system\.admin</regex>
+    <description>FortiGate: administrator account added or modified</description>
+    <group>account_changed,</group>
+</rule>
+
+</group>
