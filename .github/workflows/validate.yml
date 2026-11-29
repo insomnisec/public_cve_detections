@@ -19,17 +19,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install validators
+      - name: Install Python validators
+        timeout-minutes: 5
+        run: pip install pyyaml yara-python
+
+      - name: Registry, rule files, IDs, XML/JSON/YARA/Sigma
+        run: python3 tools/build.py check
+
+      - name: Install Suricata
         timeout-minutes: 10
         env:
           DEBIAN_FRONTEND: noninteractive
         run: |
-          pip install pyyaml yara-python
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq suricata
-
-      - name: Registry, rule files, IDs, XML/JSON/YARA/Sigma
-        run: python3 tools/build.py check
+          sudo apt-get -o Acquire::http::Timeout=30 -o Acquire::Retries=3 update -qq || echo "apt-get update failed; trying the runner's cached package lists"
+          sudo apt-get -o Acquire::http::Timeout=30 -o Acquire::Retries=3 install -y -qq suricata
 
       - name: Suricata loads every rules file
         run: |
