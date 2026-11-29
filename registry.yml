@@ -80,7 +80,17 @@ packages:
   cves:
   - CVE-2026-0257
   blog: https://insomnisec.com/posts/2026-05-30-cve-2026-0257-globalprotect-auth-bypass_v2/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114360
+    - 114379
+    suricata:
+    - 1960380
+    - 1960399
+    modsecurity:
+    - 10360
+    - 10379
 - id: CVE-2026-41089
   title: Netlogon zero-click RCE
   cves:
@@ -114,7 +124,17 @@ packages:
   cves:
   - CVE-2026-5027
   blog: https://insomnisec.com/posts/2026-06-18-cve-2026-5027-langflow-path-traversal_v2/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114300
+    - 114319
+    suricata:
+    - 1960320
+    - 1960339
+    modsecurity:
+    - 10300
+    - 10319
 - id: CVE-2026-50656
   title: 'RoguePlanet: Defender zero-day'
   cves:
@@ -233,7 +253,17 @@ packages:
   cves:
   - CVE-2026-59310
   blog: https://insomnisec.com/posts/2026-08-19-cve-2026-59310-vmware-vcenter-rce_v2/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114320
+    - 114339
+    suricata:
+    - 1960340
+    - 1960359
+    modsecurity:
+    - 10320
+    - 10339
 - id: flooding-dropper
   title: 'Flooding Dropper: malicious npm packages'
   cves: []
@@ -275,7 +305,17 @@ packages:
   cves:
   - CVE-2025-25249
   blog: https://insomnisec.com/posts/2026-09-09-cve-2025-25249-pivotc2-fortigate_v2/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114380
+    - 114399
+    suricata:
+    - 1960400
+    - 1960419
+    modsecurity:
+    - 10380
+    - 10399
 - id: patch-tuesday-2026-09
   title: Microsoft September 2026 Patch Tuesday
   cves:
@@ -318,7 +358,17 @@ packages:
   cves:
   - CVE-2026-91843
   blog: https://insomnisec.com/posts/2026-09-20-cve-2026-91843-checkpoint-root-rce_insomnisec_v2/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114220
+    - 114239
+    suricata:
+    - 1960240
+    - 1960259
+    modsecurity:
+    - 10220
+    - 10239
 - id: cisa-kev-linux-2026-09
   title: CISA KEV Linux kernel trio
   cves:
@@ -337,7 +387,17 @@ packages:
   cves:
   - CVE-2026-76504
   blog: https://insomnisec.com/posts/2026-10-02-cisco-sd-wan-manager-cve-2026-76504_insomnisec_v1/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114240
+    - 114259
+    suricata:
+    - 1960260
+    - 1960279
+    modsecurity:
+    - 10240
+    - 10259
 - id: CVE-2026-86296
   title: D-Link DIR-822A unpatched CVSS 10
   cves:
@@ -384,13 +444,33 @@ packages:
   cves:
   - CVE-2026-102255
   blog: https://insomnisec.com/posts/2026-10-11-sonicwall-sma1000-cve-2026-102255_insomnisec_v1/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114200
+    - 114219
+    suricata:
+    - 1960220
+    - 1960239
+    modsecurity:
+    - 10200
+    - 10219
 - id: CVE-2026-76268
   title: Splunk Enterprise search head cluster RCE
   cves:
   - CVE-2026-76268
   blog: https://insomnisec.com/posts/2026-10-12-splunk-enterprise-cve-2026-76268-patroni-rce_insomnisec_v3/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114260
+    - 114279
+    suricata:
+    - 1960280
+    - 1960299
+    modsecurity:
+    - 10260
+    - 10279
 - id: CVE-2026-109618
   title: 'PHP2Shell: unauthenticated PHP RCE'
   cves:
@@ -424,9 +504,20 @@ packages:
   status: backlog
 - id: GHSA-xqc2-xf4c-x3h3
   title: React Server Components flaw with public exploit
-  cves: []
+  cves:
+  - CVE-2026-126187
   blog: https://insomnisec.com/posts/2026-11-11-react-server-components-ghsa-xqc2-xf4c-x3h3_insomnisec_v3/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114280
+    - 114299
+    suricata:
+    - 1960300
+    - 1960319
+    modsecurity:
+    - 10280
+    - 10299
 - id: CVE-2026-119618
   title: Apache HTTP Server mod_http2 RCE
   cves:
@@ -453,7 +544,17 @@ packages:
   cves:
   - CVE-2026-114938
   blog: https://insomnisec.com/posts/2026-11-18-java4shell-openjdk-base64-cve-2026-114938_insomnisec_v1/
-  status: backlog
+  status: published
+  rule_ids:
+    wazuh:
+    - 114340
+    - 114359
+    suricata:
+    - 1960360
+    - 1960379
+    modsecurity:
+    - 10340
+    - 10359
 - id: CVE-2026-123007
   title: 'NGINX2Root: five critical NGINX flaws'
   cves:

@@ -1,0 +1,22 @@
+<group name="ghsa_xqc2_xf4c_x3h3,react_rsc,">
+
+<rule id="114281" level="13">
+    <if_group>audit</if_group>
+    <field name="audit.key">rsc_typedarray_exec|rsc_typedarray_tmp_exec</field>
+    <description>GHSA-xqc2-xf4c-x3h3: shell/downloader executed by the Node.js app user - possible RSC RCE</description>
+    <group>attack,</group>
+</rule>
+
+<rule id="114282" level="9">
+    <regex type="pcre2">(?i)(RangeError|TypeError).*(ArrayBuffer|TypedArray|Uint8Array|Float64Array|byteOffset|byteLength)</regex>
+    <description>GHSA-xqc2-xf4c-x3h3: typed-array error in Node.js app log - possible exploitation attempt</description>
+    <group>web_error,</group>
+</rule>
+
+<rule id="114283" level="12" frequency="10" timeframe="300">
+    <if_matched_sid>114282</if_matched_sid>
+    <description>GHSA-xqc2-xf4c-x3h3: burst of typed-array errors - exploit tuning likely</description>
+    <group>attack,</group>
+</rule>
+
+</group>
