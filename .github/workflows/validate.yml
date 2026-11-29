@@ -11,6 +11,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -19,6 +20,9 @@ jobs:
           python-version: "3.12"
 
       - name: Install validators
+        timeout-minutes: 10
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
           pip install pyyaml yara-python
           sudo apt-get update -qq
