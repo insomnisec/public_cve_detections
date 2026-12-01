@@ -1,0 +1,413 @@
+# Detection package registry: one entry per blog post / package.
+#
+#   status: published  -> detections/<id>/ exists and is built & validated by CI
+#           backlog    -> covered on the blog, no detection package yet
+#           wontfix    -> nothing meaningfully detectable (say why in `note`)
+#
+# rule_ids: inclusive ID blocks reserved for this package, per engine.
+#   Do not hand-pick IDs; run `python3 tools/build.py new <id>` and the next
+#   free block of 20 is reserved for you. CI fails on overlap or out-of-block IDs.
+#   Block bases: wazuh 114000+ (custom range 100000-120000),
+#                suricata 1960000+ (local range, must fit uint32),
+#                modsecurity 10000+ (CRS local range 1-99999).
+#   Older packages keep the blocks they shipped with.
+packages:
+- id: CVE-2026-31431
+  title: Copy Fail Linux LPE
+  cves:
+  - CVE-2026-31431
+  blog: https://insomnisec.com/posts/2026-05-03-cve-2026-31431-copy-fail/
+  status: published
+  rule_ids:
+    wazuh:
+    - 112000
+    - 112009
+- id: CVE-2026-23918
+  title: Apache HTTP/2 double-free (mod_http2)
+  cves:
+  - CVE-2026-23918
+  blog: https://insomnisec.com/posts/2026-05-05-cve-2026-23918-apache-http2-rce_v2/
+  status: published
+  rule_ids:
+    wazuh:
+    - 113000
+    - 113019
+    suricata:
+    - 1960000
+    - 1960019
+    modsecurity:
+    - 9923918000
+    - 9923918019
+- id: CVE-2026-43284
+  title: Dirty Frag Linux LPE
+  cves:
+  - CVE-2026-43284
+  blog: https://insomnisec.com/posts/2026-05-10-cve-2026-43284-dirty-frag_v2/
+  status: backlog
+- id: CVE-2025-48804
+  title: 'BitUnlocker: BitLocker bypass'
+  cves:
+  - CVE-2025-48804
+  blog: https://insomnisec.com/posts/2026-05-17-bitunlocker-cve-2025-48804_v2/
+  status: backlog
+- id: CVE-2026-46300
+  title: Fragnesia Linux LPE
+  cves:
+  - CVE-2026-46300
+  blog: https://insomnisec.com/posts/2026-05-17-fragnesia-cve-2026-46300_v2/
+  status: backlog
+- id: yellowkey
+  title: 'YellowKey: BitLocker bypass zero-day'
+  cves: []
+  blog: https://insomnisec.com/posts/2026-05-17-yellowkey-bitlocker-bypass_v2/
+  status: backlog
+- id: CVE-2026-42945
+  title: NGINX Rift
+  cves:
+  - CVE-2026-42945
+  blog: https://insomnisec.com/posts/2026-05-19-nginx-rift-cve-2026-42945_v3/
+  status: backlog
+- id: CVE-2026-31635
+  title: DirtyDecrypt + ssh-keysign-pwn Linux LPEs
+  cves:
+  - CVE-2026-31635
+  - CVE-2026-46333
+  blog: https://insomnisec.com/posts/2026-05-22-dirtydecrypt-cve-2026-31635_v2/
+  status: backlog
+- id: CVE-2026-0257
+  title: GlobalProtect authentication bypass
+  cves:
+  - CVE-2026-0257
+  blog: https://insomnisec.com/posts/2026-05-30-cve-2026-0257-globalprotect-auth-bypass_v2/
+  status: backlog
+- id: CVE-2026-41089
+  title: Netlogon zero-click RCE
+  cves:
+  - CVE-2026-41089
+  blog: https://insomnisec.com/posts/2026-06-08-cve-2026-41089-netlogon-rce_v2/
+  status: backlog
+- id: CVE-2026-33829
+  title: Snipping Tool NTLM credential leak
+  cves:
+  - CVE-2026-33829
+  blog: https://insomnisec.com/posts/2026-06-09-cve-2026-33829-snipping-tool-ntlm_v2/
+  status: backlog
+- id: CVE-2026-49975
+  title: HTTP/2 Bomb
+  cves:
+  - CVE-2026-49975
+  blog: https://insomnisec.com/posts/2026-06-09-http2-bomb-cve-2026-49975_v2/
+  status: backlog
+- id: CVE-2026-5027
+  title: Langflow path traversal to RCE
+  cves:
+  - CVE-2026-5027
+  blog: https://insomnisec.com/posts/2026-06-18-cve-2026-5027-langflow-path-traversal_v2/
+  status: backlog
+- id: CVE-2026-50656
+  title: 'RoguePlanet: Defender zero-day'
+  cves:
+  - CVE-2026-50656
+  blog: https://insomnisec.com/posts/2026-06-18-rogueplanet-cve-2026-50656-defender-zero-day_v3/
+  status: backlog
+- id: CVE-2026-48907
+  title: Joomla JCE unauthenticated RCE
+  cves:
+  - CVE-2026-48907
+  blog: https://insomnisec.com/posts/2026-06-19-cve-2026-48907-joomla-jce-rce_v2/
+  status: backlog
+- id: CVE-2026-39808
+  title: FortiSandbox three critical flaws under attack
+  cves:
+  - CVE-2026-39808
+  - CVE-2026-39813
+  - CVE-2026-25089
+  blog: https://insomnisec.com/posts/2026-06-19-fortisandbox-cve-2026-39808-39813-25089/
+  status: backlog
+- id: usbliter8
+  title: 'usbliter8: Apple A12/A13 BootROM flaw'
+  cves: []
+  blog: https://insomnisec.com/posts/2026-06-20-usbliter8-apple-bootrom-exploit_v2/
+  status: backlog
+- id: arystinger
+  title: AryStinger botnet
+  cves: []
+  blog: https://insomnisec.com/posts/2026-06-24-arystinger-botnet_v1/
+  status: backlog
+- id: CVE-2026-42530
+  title: NGINX HTTP/3 + HTTP/2 flaws
+  cves:
+  - CVE-2026-42530
+  - CVE-2026-42055
+  blog: https://insomnisec.com/posts/2026-06-24-cve-2026-42530-cve-2026-42055-nginx-http3-http2_v2/
+  status: backlog
+- id: fortibleed
+  title: FortiBleed FortiGate credential-harvesting campaign
+  cves: []
+  blog: https://insomnisec.com/posts/2026-06-24-fortibleed-fortinet-credential-campaign_v2/
+  status: backlog
+- id: CVE-2026-8461
+  title: FFmpeg PixelSmash
+  cves:
+  - CVE-2026-8461
+  blog: https://insomnisec.com/posts/2026-06-25-ffmpeg-pixelsmash-cve-2026-8461_v2/
+  status: backlog
+- id: CVE-2026-55200
+  title: libssh2 RCE
+  cves:
+  - CVE-2026-55200
+  blog: https://insomnisec.com/posts/2026-06-30-cve-2026-55200-libssh2-rce_v3/
+  status: backlog
+- id: CVE-2026-20230
+  title: Cisco Unified CM WebDialer SSRF to root webshell
+  cves:
+  - CVE-2026-20230
+  blog: https://insomnisec.com/posts/2026-07-01-cve-2026-20230-cisco-unified-cm-webdialer_v2/
+  status: backlog
+- id: CVE-2026-20245
+  title: Cisco SD-WAN root escalation zero-day
+  cves:
+  - CVE-2026-20245
+  blog: https://insomnisec.com/posts/2026-07-01-cve-2026-20245-cisco-sdwan-root-escalation_v2/
+  status: backlog
+- id: CVE-2026-43503
+  title: DirtyClone Linux LPE
+  cves:
+  - CVE-2026-43503
+  blog: https://insomnisec.com/posts/2026-07-01-cve-2026-43503-dirtyclone_v2/
+  status: backlog
+- id: CVE-2026-53359
+  title: 'Januscape: KVM guest-to-host escape'
+  cves:
+  - CVE-2026-53359
+  blog: https://insomnisec.com/posts/2026-07-07-cve-2026-53359-januscape_v2/
+  status: backlog
+- id: shieldbreak
+  title: 'ShieldBreak: Defender RoguePlanet patch bypass'
+  cves: []
+  blog: https://insomnisec.com/posts/2026-08-13-shieldbreak-defender-patch-bypass_v2/
+  status: backlog
+- id: CVE-2026-59310
+  title: VMware vCenter RCE exploited by China-nexus actor
+  cves:
+  - CVE-2026-59310
+  blog: https://insomnisec.com/posts/2026-08-19-cve-2026-59310-vmware-vcenter-rce_v2/
+  status: backlog
+- id: flooding-dropper
+  title: 'Flooding Dropper: malicious npm packages'
+  cves: []
+  blog: https://insomnisec.com/posts/2026-08-20-flooding-dropper-npm-malware_v2/
+  status: backlog
+- id: CVE-2026-69836
+  title: Entra ID max-severity flaw exploited pre-disclosure
+  cves:
+  - CVE-2026-69836
+  blog: https://insomnisec.com/posts/2026-08-22-cve-2026-69836-entra-id-rce_v2/
+  status: backlog
+- id: CVE-2026-18963
+  title: Keycloak password reset bypass
+  cves:
+  - CVE-2026-18963
+  blog: https://insomnisec.com/posts/2026-08-25-cve-2026-18963-keycloak-password-reset_v2/
+  status: backlog
+- id: CVE-2026-83548
+  title: SonicWall SMA 1000 zero-days
+  cves:
+  - CVE-2026-83548
+  - CVE-2026-83549
+  blog: https://insomnisec.com/posts/2026-09-02-cve-2026-83548-cve-2026-83549-sonicwall-sma1000_v3/
+  status: backlog
+- id: hardbreacher
+  title: 'HardBreacher: Kaspersky Endpoint Security EoP PoC'
+  cves: []
+  blog: https://insomnisec.com/posts/2026-09-03-hardbreacher-kaspersky-endpoint-eop_v3/
+  status: backlog
+- id: CVE-2026-67276
+  title: 'MikroTrick: MikroTik RouterOS hijacking'
+  cves:
+  - CVE-2026-67276
+  - CVE-2026-86060
+  blog: https://insomnisec.com/posts/2026-09-08-mikrotik-routeros-mikrotrick_v2/
+  status: backlog
+- id: CVE-2025-25249
+  title: FortiGate CAPWAP overflow delivering PivotC2
+  cves:
+  - CVE-2025-25249
+  blog: https://insomnisec.com/posts/2026-09-09-cve-2025-25249-pivotc2-fortigate_v2/
+  status: backlog
+- id: patch-tuesday-2026-09
+  title: Microsoft September 2026 Patch Tuesday
+  cves:
+  - CVE-2026-81963
+  - CVE-2026-85880
+  blog: https://insomnisec.com/posts/2026-09-10-microsoft-september-2026-patch-tuesday_v2/
+  status: backlog
+- id: CVE-2026-73299
+  title: Microsoft Prompty Nunjucks template RCE
+  cves:
+  - CVE-2026-73299
+  blog: https://insomnisec.com/posts/2026-09-11-cve-2026-73299-prompty-nunjucks-rce_v3/
+  status: backlog
+- id: CVE-2026-85102
+  title: Check Point VPN flaws
+  cves:
+  - CVE-2026-85102
+  - CVE-2026-85103
+  blog: https://insomnisec.com/posts/2026-09-14-cve-2026-85102-85103-checkpoint-vpn_v2/
+  status: backlog
+- id: CVE-2026-85706
+  title: GitLab path traversal (CVSS 10)
+  cves:
+  - CVE-2026-85706
+  blog: https://insomnisec.com/posts/2026-09-15-cve-2026-85706-gitlab-path-traversal_v2/
+  status: published
+  rule_ids:
+    wazuh:
+    - 112010
+    - 112019
+- id: CVE-2026-76461
+  title: Cisco Secure Email Gateway + ISE auth bypass zero-days
+  cves:
+  - CVE-2026-76461
+  - CVE-2026-76460
+  blog: https://insomnisec.com/posts/2026-09-17-cisco-cve-2026-76460-76461_insomnisec_v2/
+  status: backlog
+- id: CVE-2026-91843
+  title: Check Point unauthenticated root RCE (SmartCenter/log server)
+  cves:
+  - CVE-2026-91843
+  blog: https://insomnisec.com/posts/2026-09-20-cve-2026-91843-checkpoint-root-rce_insomnisec_v2/
+  status: backlog
+- id: cisa-kev-linux-2026-09
+  title: CISA KEV Linux kernel trio
+  cves:
+  - CVE-2025-39682
+  - CVE-2026-53266
+  - CVE-2025-39964
+  blog: https://insomnisec.com/posts/2026-09-21-cisa-kev-linux-kernel-trio_insomnisec_v2/
+  status: backlog
+- id: click2shell
+  title: 'Click2Shell: WordPress theme-install RCE'
+  cves: []
+  blog: https://insomnisec.com/posts/2026-10-01-click2shell-wordpress-theme-install-rce_insomnisec/
+  status: backlog
+- id: CVE-2026-76504
+  title: Cisco Catalyst SD-WAN Manager zero-day
+  cves:
+  - CVE-2026-76504
+  blog: https://insomnisec.com/posts/2026-10-02-cisco-sd-wan-manager-cve-2026-76504_insomnisec_v1/
+  status: backlog
+- id: CVE-2026-86296
+  title: D-Link DIR-822A unpatched CVSS 10
+  cves:
+  - CVE-2026-86296
+  blog: https://insomnisec.com/posts/2026-10-03-cve-2026-86296-dlink-dir-822a_insomnisec_v2/
+  status: backlog
+- id: CVE-2026-14157
+  title: ASUS router flaws (poisoned VPN file, debug switch)
+  cves:
+  - CVE-2026-14157
+  - CVE-2026-13313
+  blog: https://insomnisec.com/posts/2026-10-05-asus-router-cve-2026-14157-13313_insomnisec_v2/
+  status: backlog
+- id: CVE-2026-88771
+  title: Citrix NetScaler zero-days
+  cves:
+  - CVE-2026-88771
+  - CVE-2026-88772
+  blog: https://insomnisec.com/posts/2026-10-05-citrix-netscaler-pitscaler-cve-2026-88771-88772_insomnisec_v3/
+  status: backlog
+- id: CVE-2026-86950
+  title: Apple CoreGraphics zero-day (Glyph Grift)
+  cves:
+  - CVE-2026-86950
+  blog: https://insomnisec.com/posts/2026-10-05-cve-2026-86950-coregraphics-glyph-grift_insomnisec_v2/
+  status: backlog
+- id: cisco-nx-os-2026-10
+  title: Five critical Cisco NX-OS flaws
+  cves: []
+  blog: https://insomnisec.com/posts/2026-10-10-cisco-nexus-nx-os-critical-rce_insomnisec_v3/
+  status: backlog
+- id: CVE-2026-102255
+  title: SonicWall SMA1000 third max-severity flaw of 2026
+  cves:
+  - CVE-2026-102255
+  blog: https://insomnisec.com/posts/2026-10-11-sonicwall-sma1000-cve-2026-102255_insomnisec_v1/
+  status: backlog
+- id: CVE-2026-76268
+  title: Splunk Enterprise search head cluster RCE
+  cves:
+  - CVE-2026-76268
+  blog: https://insomnisec.com/posts/2026-10-12-splunk-enterprise-cve-2026-76268-patroni-rce_insomnisec_v3/
+  status: backlog
+- id: CVE-2026-109618
+  title: 'PHP2Shell: unauthenticated PHP RCE'
+  cves:
+  - CVE-2026-109618
+  - CVE-2026-109619
+  blog: https://insomnisec.com/posts/2026-10-22-php2shell-cve-2026-109618-109619_insomnisec_v3/
+  status: backlog
+- id: CVE-2026-115560
+  title: 'PHP2Shell update: KEV listing + third PHP flaw'
+  cves:
+  - CVE-2026-115560
+  - CVE-2026-111497
+  blog: https://insomnisec.com/posts/2026-10-28-php2shell-update-kev-exploitation-cve-2026-115560_insomnisec_v2/
+  status: backlog
+- id: CVE-2026-98432
+  title: Linux kernel TCP remote root
+  cves:
+  - CVE-2026-98432
+  blog: https://insomnisec.com/posts/2026-10-30-linux-kernel-tcp-cve-2026-98432_insomnisec_v2/
+  status: backlog
+- id: GHSA-xqc2-xf4c-x3h3
+  title: React Server Components flaw with public exploit
+  cves: []
+  blog: https://insomnisec.com/posts/2026-11-11-react-server-components-ghsa-xqc2-xf4c-x3h3_insomnisec_v3/
+  status: backlog
+- id: CVE-2026-119618
+  title: Apache HTTP Server mod_http2 RCE
+  cves:
+  - CVE-2026-119618
+  blog: https://insomnisec.com/posts/2026-11-13-apache-http-server-mod-http2-cve-2026-119618_insomnisec_v2/
+  status: backlog
+- id: optimjack
+  title: 'OPTIMJACK: Optimizely supply-chain attack'
+  cves: []
+  blog: https://insomnisec.com/posts/2026-11-17-optimizely-optimjack-supply-chain-attack_insomnisec_v2/
+  status: backlog
+- id: CVE-2026-114938
+  title: 'Java4Shell: OpenJDK Base64 flaw'
+  cves:
+  - CVE-2026-114938
+  blog: https://insomnisec.com/posts/2026-11-18-java4shell-openjdk-base64-cve-2026-114938_insomnisec_v1/
+  status: backlog
+- id: CVE-2026-123007
+  title: 'NGINX2Root: five critical NGINX flaws'
+  cves:
+  - CVE-2026-123007
+  blog: https://insomnisec.com/posts/2026-11-19-nginx2root-cve-2026-123007_insomnisec_v7/
+  status: backlog
+- id: CVE-2026-126714
+  title: 'PHP November release: phpAfterShell + six critical flaws'
+  cves:
+  - CVE-2026-126714
+  blog: https://insomnisec.com/posts/2026-11-20-php-november-security-release-phpaftershell-cve-2026-126714_insomnisec_v1/
+  status: backlog
+- id: fastunlock
+  title: 'FastUnlock: Windows 11 Narrator lock-screen bypass (unpatched)'
+  cves: []
+  blog: https://insomnisec.com/posts/2026-11-24-fastunlock-windows-narrator-lock-screen-bypass_insomnisec_v1/
+  status: backlog
+- id: CVE-2026-123890
+  title: VMware vCenter zero-day exploited by ARMORY CASTLE
+  cves:
+  - CVE-2026-123890
+  blog: https://insomnisec.com/posts/2026-11-24-vmware-vcenter-zero-day-cve-2026-123890-armory-castle_insomnisec_v1/
+  status: backlog
+- id: CVE-2026-123903
+  title: 'VMware VMSA-2026-0011: second vCenter login bypass + ESX flaws'
+  cves:
+  - CVE-2026-123903
+  blog: https://insomnisec.com/posts/2026-11-28-vmware-vmsa-2026-0011-vcenter-cve-2026-123903-esx_insomnisec_v2/
+  status: backlog
