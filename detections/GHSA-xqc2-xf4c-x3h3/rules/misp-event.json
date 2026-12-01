@@ -1,0 +1,17 @@
+{
+    "Event": {
+        "info": "GHSA-xqc2-xf4c-x3h3 / CVE-2026-126187 React Server Components typed-array RCE (Next.js GHSA-673q-mjm6-r5xr)",
+        "threat_level_id": "1",
+        "analysis": "1",
+        "distribution": "3",
+        "date": "2026-11-29",
+        "Tag": [{"name": "tlp:clear"}],
+        "Attribute": [
+            {"uuid": "44d0fb34-f5c0-4b5b-93d9-c2e23f8f5ebd", "type": "vulnerability", "category": "External analysis", "to_ids": false, "value": "CVE-2026-126187"},
+            {"uuid": "f4c1072c-b951-4c6c-b447-58f55b1f4dd1", "type": "link", "category": "External analysis", "to_ids": false, "value": "https://github.com/react/react/security/advisories/GHSA-xqc2-xf4c-x3h3"},
+            {"uuid": "5e4ecae8-7d0d-4366-b023-db8821fa7a7d", "type": "link", "category": "External analysis", "to_ids": false, "value": "https://github.com/vercel/next.js/security/advisories/GHSA-673q-mjm6-r5xr"},
+            {"uuid": "1604846a-5a64-4c07-bb33-227c41842ca9", "type": "link", "category": "External analysis", "to_ids": false, "value": "https://insomnisec.com/posts/2026-11-11-react-server-components-ghsa-xqc2-xf4c-x3h3_insomnisec_v3/"},
+            {"uuid": "93aaca61-c7ea-4aea-af86-ebd127ff15eb", "type": "text", "category": "Other", "to_ids": false, "value": "Fixed: Next.js 16.4.1 / 15.5.28; react-server-dom-* 19.0.9, 19.1.10, 19.2.9, 19.3.1"}
+        ]
+    }
+}

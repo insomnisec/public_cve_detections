@@ -1,0 +1,11 @@
+# Generated from README.md by tools/build.py; edit the README, not this file.
+## ============================================================
+## GHSA-xqc2-xf4c-x3h3 — post-exploitation from the Node.js app user
+## Replace 1001 with the app's UID before loading.
+## ============================================================
+-a always,exit -F arch=b64 -S execve -F uid=1001 -F exe=/usr/bin/dash -k rsc_typedarray_exec
+-a always,exit -F arch=b64 -S execve -F uid=1001 -F exe=/usr/bin/bash -k rsc_typedarray_exec
+-a always,exit -F arch=b64 -S execve -F uid=1001 -F exe=/bin/busybox -k rsc_typedarray_exec
+-a always,exit -F arch=b64 -S execve -F uid=1001 -F exe=/usr/bin/curl -k rsc_typedarray_exec
+-a always,exit -F arch=b64 -S execve -F uid=1001 -F exe=/usr/bin/wget -k rsc_typedarray_exec
+-a always,exit -F arch=b64 -S execve -F uid=1001 -F dir=/tmp -k rsc_typedarray_tmp_exec
