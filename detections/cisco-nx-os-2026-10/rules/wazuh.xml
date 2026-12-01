@@ -1,0 +1,39 @@
+<group name="cisco_nx_os_2026_10,cisco,nxos,">
+
+<rule id="114501" level="12">
+    <regex type="pcre2">%SYSMGR-\d-(SERVICE_CRASHED|HEARTBEAT_FAILURE).*(nginx|nxapi|ngoam|mpls_oam|oam)</regex>
+    <description>Cisco NX-OS Oct 2026 bundle: NX-API/NGOAM/MPLS OAM process crashed - possible exploitation attempt</description>
+    <group>attack,</group>
+</rule>
+
+<rule id="114502" level="10">
+    <regex type="pcre2">%SYSMGR-\d-(SERVICE_CRASHED|CORE_SAVE|CORE_DUMP)</regex>
+    <description>Cisco NX-OS: service crashed or core saved - check against the October 2026 bundle</description>
+</rule>
+
+<rule id="114503" level="12">
+    <regex type="pcre2">(?i)(feature (bash-shell|nxapi) (enabled|configured)|run bash|guestshell (enable|activated)|feature bash-shell)</regex>
+    <description>Cisco NX-OS: Bash/guest shell or NX-API enabled - confirm change was planned</description>
+    <group>config_changed,</group>
+</rule>
+
+<rule id="114504" level="12">
+    <regex type="pcre2">(?i)(no logging server|logging server \S+ .*removed|%SYSLOG-\d-SYSTEM_MSG.*logging disabled)</regex>
+    <description>Cisco NX-OS: syslog server removed or logging disabled (anti-forensics)</description>
+    <group>config_changed,</group>
+</rule>
+
+<rule id="114505" level="10">
+    <regex type="pcre2">(?i)%(AAA|SECURITYD)-\d-.*(user \S+ (added|created)|username \S+ .*role network-admin)</regex>
+    <description>Cisco NX-OS: local user or network-admin role added</description>
+    <group>account_changed,</group>
+</rule>
+
+<rule id="114506" level="15" timeframe="1800">
+    <if_matched_sid>114501</if_matched_sid>
+    <regex type="pcre2">(?i)(bash-shell|guestshell|username \S+ .*network-admin|no logging server)</regex>
+    <description>Cisco NX-OS CRITICAL: vulnerable-feature crash followed by shell/user/logging change</description>
+    <group>attack,high_confidence,</group>
+</rule>
+
+</group>

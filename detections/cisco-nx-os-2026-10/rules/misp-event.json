@@ -1,0 +1,19 @@
+{
+    "Event": {
+        "info": "Cisco NX-OS October 2026 critical bundle: NX-API, NGOAM and MPLS OAM unauthenticated root RCE (Nexus 3000/9000 standalone)",
+        "threat_level_id": "2",
+        "analysis": "1",
+        "distribution": "3",
+        "date": "2026-11-29",
+        "Tag": [{"name": "tlp:clear"}],
+        "Attribute": [
+            {"uuid": "bddc9d52-6aad-4b5e-b94d-bd438b9ba672", "type": "vulnerability", "category": "External analysis", "to_ids": false, "value": "CVE-2026-76471"},
+            {"uuid": "4db1a7fb-4379-4c11-9e62-e77f8e7ae4b1", "type": "vulnerability", "category": "External analysis", "to_ids": false, "value": "CVE-2026-76485"},
+            {"uuid": "805a2ba4-ad42-46f6-897b-9abb1cd3045f", "type": "vulnerability", "category": "External analysis", "to_ids": false, "value": "CVE-2026-76486"},
+            {"uuid": "0f4a039a-25f2-4051-8cdf-895716ed7038", "type": "vulnerability", "category": "External analysis", "to_ids": false, "value": "CVE-2026-76501"},
+            {"uuid": "d80f072d-ff67-4549-946f-1910d9def95d", "type": "vulnerability", "category": "External analysis", "to_ids": false, "value": "CVE-2026-76465"},
+            {"uuid": "301fa366-2d0b-416f-9a48-126b40c2094b", "type": "link", "category": "External analysis", "to_ids": false, "value": "https://insomnisec.com/posts/2026-10-10-cisco-nexus-nx-os-critical-rce_insomnisec_v3/"},
+            {"uuid": "28002283-7910-4d0b-a295-1cc56ff5bf1f", "type": "text", "category": "Other", "to_ids": false, "value": "Nexus 3000/9000 standalone only. No known exploitation at disclosure. Exposure depends on NX-API / NGOAM / MPLS OAM being enabled."}
+        ]
+    }
+}

@@ -1,0 +1,39 @@
+# Generated from README.md by tools/build.py; edit the README, not this file.
+# =============================================================
+# FortiBleed — FortiGate credential-harvesting campaign
+#   1960541 — traffic to/from published FortiBleed C2/proxy/relay/sniffer infra  [high]
+#   1960542 — same, outbound direction                                            [high]
+#   1960543 — SSH from external to firewall management, rate-tracked brute force  [medium]
+#   1960544 — long, high-volume outbound SSH from firewall to external            [medium]
+# =============================================================
+
+alert ip [45.154.12.132,154.202.59.169,103.27.186.156,45.155.250.158,193.8.187.2,193.8.187.42,193.8.187.26,194.113.39.71,77.91.122.13] any -> $HOME_NET any \
+    (msg:"FortiBleed - inbound from published C2/proxy/sniffer infrastructure"; \
+    threshold: type limit, track by_src, count 1, seconds 3600; \
+    classtype:trojan-activity; \
+    reference:url,www.ic3.gov/CSA/2026/261006.pdf; \
+    sid:1960541; rev:1;)
+
+alert ip $HOME_NET any -> [45.154.12.132,154.202.59.169,103.27.186.156,45.155.250.158,193.8.187.2,193.8.187.42,193.8.187.26,194.113.39.71,77.91.122.13] any \
+    (msg:"FortiBleed - outbound to published C2/proxy/sniffer infrastructure"; \
+    threshold: type limit, track by_src, count 1, seconds 3600; \
+    classtype:trojan-activity; \
+    reference:url,www.ic3.gov/CSA/2026/261006.pdf; \
+    sid:1960542; rev:1;)
+
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 \
+    (msg:"FortiBleed - SSH brute force against firewall management"; \
+    flow:to_server; flags:S,12; \
+    threshold: type both, track by_src, count 20, seconds 120; \
+    classtype:attempted-admin; \
+    reference:url,socradar.io/blog/fortibleed-still-active-locking-organizations-out/; \
+    sid:1960543; rev:1;)
+
+alert ssh $HOME_NET 22 -> $EXTERNAL_NET any \
+    (msg:"FortiBleed - high-volume SSH session from device to external client (sniffer output streaming)"; \
+    flow:established,to_client; \
+    stream_size:server,>,50000000; \
+    threshold: type limit, track by_dst, count 1, seconds 3600; \
+    classtype:policy-violation; \
+    reference:url,socradar.io/blog/fortibleed-still-active-locking-organizations-out/; \
+    sid:1960544; rev:1;)

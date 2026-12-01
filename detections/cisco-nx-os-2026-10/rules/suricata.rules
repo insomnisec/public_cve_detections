@@ -1,0 +1,41 @@
+# Generated from README.md by tools/build.py; edit the README, not this file.
+# =============================================================
+# Cisco NX-OS October 2026 critical bundle
+#   1960521 — NX-API HTTPS (443) reached from external network        [policy]
+#   1960522 — NX-API HTTP (80) reached from external network          [policy]
+#   1960523 — NX-API /ins request with oversized URI or headers       [medium]
+#   1960524 — MPLS LSP ping (UDP 3503) from external network          [policy]
+# =============================================================
+
+alert tcp $EXTERNAL_NET any -> $HOME_NET 443 \
+    (msg:"Cisco NX-OS CVE-2026-76471 - HTTPS to switch management (possible NX-API) from external"; \
+    flow:to_server; flags:S,12; \
+    threshold: type limit, track by_dst, count 1, seconds 3600; \
+    classtype:policy-violation; \
+    reference:cve,2026-76471; \
+    sid:1960521; rev:1;)
+
+alert http $EXTERNAL_NET any -> $HOME_NET any \
+    (msg:"Cisco NX-OS CVE-2026-76471 - cleartext NX-API request from external"; \
+    flow:established,to_server; \
+    http.uri; content:"/ins"; startswith; \
+    threshold: type limit, track by_src, count 1, seconds 3600; \
+    classtype:policy-violation; \
+    reference:cve,2026-76471; \
+    sid:1960522; rev:1;)
+
+alert http any any -> $HOME_NET any \
+    (msg:"Cisco NX-OS CVE-2026-76471 - NX-API request with oversized URI or header"; \
+    flow:established,to_server; \
+    http.uri; content:"/ins"; startswith; \
+    http.header; pcre:"/^[^\r\n]{4096,}/m"; \
+    classtype:attempted-admin; \
+    reference:cve,2026-76471; \
+    sid:1960523; rev:1;)
+
+alert udp $EXTERNAL_NET any -> $HOME_NET 3503 \
+    (msg:"Cisco NX-OS CVE-2026-76465 - MPLS LSP ping (OAM) from external network"; \
+    threshold: type limit, track by_src, count 1, seconds 3600; \
+    classtype:policy-violation; \
+    reference:cve,2026-76465; \
+    sid:1960524; rev:1;)
